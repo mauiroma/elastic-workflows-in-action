@@ -1,0 +1,86 @@
+name: wf-search-zero-results-fix
+description: Find zero-result searches, propose synonyms, apply them after approval
+tags: [search, relevance, wf-search]
+enabled: true
+consts:
+  synonyms_set: wf-search-product-synonyms
+triggers:
+  - type: manual
+steps:
+  - name: find_gaps
+    type: elasticsearch.esql.query
+    with:
+      query: |
+        FROM wf-search-logs
+        | WHERE result_count == 0 AND @timestamp > NOW() - 24 hours
+        | STATS searches = COUNT(*) BY query_term
+        | SORT searches DESC
+        | LIMIT 5
+
+  - name: catalog_vocabulary
+    type: elasticsearch.esql.query
+    with:
+      query: |
+        FROM wf-search-products
+        | STATS products = COUNT(*) BY category
+
+  - name: propose
+    type: ai.prompt
+    connector-id: .anthropic-claude-5.5-sonnet-chat_completion
+    with:
+      systemPrompt: You are an e-commerce search relevance expert.
+      prompt: |
+        Shoppers searched these terms and got zero results:
+        {{ steps.find_gaps.output | json }}
+        The catalog uses these categories:
+        {{ steps.catalog_vocabulary.output | json }}
+        For each search term with a clear equivalent in the catalog, propose one
+        synonym rule in Solr format, for example "sneakers, trainers".
+        Use a short lowercase id per rule. Skip terms with no clear equivalent.
+      schema:
+        type: object
+        properties:
+          rules:
+            type: array
+            items:
+              type: object
+              properties:
+                id: { type: string }
+                synonyms: { type: string }
+
+  - name: approve
+    type: waitForApproval
+    timeout: 1h
+    with:
+      message: |
+        Proposed synonym rules for {{ consts.synonyms_set }}:
+        {{ steps.propose.output.content.rules | json }}
+      approveLabel: Apply
+      rejectLabel: Discard
+
+  - name: apply_rules
+    type: foreach
+    if: "steps.approve.output.response.approved : true"
+    foreach: "{{ steps.propose.output.content.rules }}"
+    steps:
+      - name: put_rule
+        type: elasticsearch.request
+        with:
+          method: PUT
+          path: /_synonyms/{{ consts.synonyms_set }}/{{ foreach.item.id }}
+          body:
+            synonyms: "{{ foreach.item.synonyms }}"
+
+  - name: notify
+    type: email
+    connector-id: __SMTP_CONNECTOR__
+    if: "steps.approve.output.response.approved : true"
+    with:
+      to: ["__NOTIFY_EMAIL_TO__"]
+      subject: "Search: synonyms updated in {{ consts.synonyms_set }}"
+      message: |
+        Search Demo
+
+        Search relevance update applied to {{ consts.synonyms_set }}:
+        
+        {{ steps.propose.output.content.rules | json }}

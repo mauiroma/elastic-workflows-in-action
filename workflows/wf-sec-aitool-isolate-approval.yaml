@@ -1,0 +1,67 @@
+name: wf-sec-aitool-isolate-approval
+description: Ask a human to approve isolating a host, apply the isolation (demo) and email the outcome. Started in the background by wf-sec-aitool-isolate-host
+tags: [security, wf-sec]
+enabled: true
+triggers:
+  - type: manual
+inputs:
+  - name: host
+    type: string
+    required: true
+  - name: reason
+    type: string
+    required: true
+steps:
+  # 1. Email asking the human to approve (waitForApproval has no email channel, only Slack)
+  - name: request_email
+    type: email
+    connector-id: __SMTP_CONNECTOR__
+    with:
+      to: ["__NOTIFY_EMAIL_TO__"]
+      subject: "Security: approval required to isolate {{ inputs.host }}"
+      message: |
+        Human approval required (expires in 10 minutes): isolate host {{ inputs.host }}.
+
+        Reason: {{ inputs.reason }}
+
+        To decide: open the execution below and click Isolate or Decline.
+        __KIBANA_BASE__/app/workflows/wf-sec-aitool-isolate-approval?tab=executions&executionId={{ execution.id }}
+
+  # 2. Approval: the workflow waits here until someone clicks Isolate or Decline in Kibana
+  - name: approval
+    type: waitForApproval
+    timeout: 10m
+    on-failure:
+      continue: true   # if the timeout expires, the workflow continues and reports it
+    with:
+      message: "Human approval required (expires in 10 minutes): isolate {{ inputs.host }}? Reason: {{ inputs.reason }}"
+      approveLabel: Isolate
+      rejectLabel: Decline
+
+  # 3. Action (only if approved)
+  - name: isolate
+    type: console
+    if: "steps.approval.output.response.approved : true"
+    with:
+      message: "DEMO: isolation requested for {{ inputs.host }}"
+
+  # 4. Outcome notification: approved, declined or timeout
+  - name: outcome_email
+    type: email
+    connector-id: __SMTP_CONNECTOR__
+    with:
+      to: ["__NOTIFY_EMAIL_TO__"]
+      subject: "Security: isolation of {{ inputs.host }} {% if steps.approval.output.response.approved == true %}approved{% elsif steps.approval.output.response.approved == false %}declined{% else %}not decided (timeout){% endif %}"
+      message: |
+        Host: {{ inputs.host }}
+        Reason: {{ inputs.reason }}
+
+        {% if steps.approval.output.response.approved == true -%}
+        Outcome: APPROVED. Isolation requested (DEMO: only logged, no real action is taken).
+        {%- elsif steps.approval.output.response.approved == false -%}
+        Outcome: DECLINED. The host was not isolated.
+        {%- else -%}
+        Outcome: NO DECISION within 10 minutes. The host was not isolated.
+        {%- endif %}
+
+        Workflows: __KIBANA_BASE__/app/workflows/wf-sec-aitool-isolate-approval?tab=executions&executionId={{ execution.id }}

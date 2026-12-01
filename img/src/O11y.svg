@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="520" viewBox="0 0 2000 520" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="2000" height="520" fill="#ffffff"/>
+<rect x="16" y="18" width="366" height="488" rx="62" fill="#f3f4f9" stroke="#14173a" stroke-width="3"/>
+<circle cx="83" cy="89" r="34" fill="#1d5bd6"/><text x="83" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">1</text>
+<text x="58" y="195" font-size="35" font-weight="700" fill="#14173a">Service</text>
+<text x="58" y="235" font-size="35" font-weight="700" fill="#14173a">degrades</text>
+<line x1="58" y1="252" x2="188" y2="252" stroke="#6fe3c9" stroke-width="6"/>
+<text x="58" y="312" font-size="28" fill="#2a2d45">The Java ad service</text>
+<text x="58" y="346" font-size="28" fill="#2a2d45">in a Node.js, .NET</text>
+<text x="58" y="380" font-size="28" fill="#2a2d45">and Python web</text>
+<text x="58" y="414" font-size="28" fill="#2a2d45">store starts failing.</text>
+<polygon points="385,251 385,273 415,262" fill="#1d5bd6"/>
+<rect x="418" y="18" width="366" height="488" rx="62" fill="#f3f4f9" stroke="#14173a" stroke-width="3"/>
+<circle cx="485" cy="89" r="34" fill="#1d5bd6"/><text x="485" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">2</text>
+<text x="460" y="195" font-size="35" font-weight="700" fill="#14173a">Alert fires</text>
+<line x1="460" y1="252" x2="590" y2="252" stroke="#6fe3c9" stroke-width="6"/>
+<text x="460" y="312" font-size="28" fill="#2a2d45">An ES|QL rule finds a</text>
+<text x="460" y="346" font-size="28" fill="#2a2d45">service with more</text>
+<text x="460" y="380" font-size="28" fill="#2a2d45">than 5% of requests</text>
+<text x="460" y="414" font-size="28" fill="#2a2d45">failing.</text>
+<polygon points="787,251 787,273 817,262" fill="#1d5bd6"/>
+<rect x="820" y="18" width="366" height="488" rx="62" fill="#f3f4f9" stroke="#14173a" stroke-width="3"/>
+<circle cx="887" cy="89" r="34" fill="#1d5bd6"/><text x="887" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">3</text>
+<text x="862" y="195" font-size="35" font-weight="700" fill="#14173a">Workflow starts</text>
+<line x1="862" y1="252" x2="992" y2="252" stroke="#6fe3c9" stroke-width="6"/>
+<text x="862" y="312" font-size="28" fill="#2a2d45">The alert trigger</text>
+<text x="862" y="346" font-size="28" fill="#2a2d45">passes the full</text>
+<text x="862" y="380" font-size="28" fill="#2a2d45">context to the</text>
+<text x="862" y="414" font-size="28" fill="#2a2d45">workflow.</text>
+<polygon points="1189,251 1189,273 1219,262" fill="#1d5bd6"/>
+<rect x="1222" y="18" width="366" height="488" rx="62" fill="#f3f4f9" stroke="#14173a" stroke-width="3"/>
+<circle cx="1289" cy="89" r="34" fill="#1d5bd6"/><text x="1289" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">4</text>
+<text x="1264" y="195" font-size="35" font-weight="700" fill="#14173a">Agent</text>
+<text x="1264" y="235" font-size="35" font-weight="700" fill="#14173a">investigates</text>
+<line x1="1264" y1="252" x2="1394" y2="252" stroke="#6fe3c9" stroke-width="6"/>
+<text x="1264" y="312" font-size="28" fill="#2a2d45">An SRE agent finds</text>
+<text x="1264" y="346" font-size="28" fill="#2a2d45">the service, the start</text>
+<text x="1264" y="380" font-size="28" fill="#2a2d45">time and the</text>
+<text x="1264" y="414" font-size="28" fill="#2a2d45">frontend impact.</text>
+<polygon points="1591,251 1591,273 1621,262" fill="#1d5bd6"/>
+<rect x="1624" y="18" width="366" height="488" rx="62" fill="#f3f4f9" stroke="#14173a" stroke-width="3"/>
+<circle cx="1691" cy="89" r="34" fill="#1d5bd6"/><text x="1691" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">5</text>
+<text x="1666" y="195" font-size="35" font-weight="700" fill="#14173a">Act</text>
+<line x1="1666" y1="252" x2="1796" y2="252" stroke="#6fe3c9" stroke-width="6"/>
+<text x="1666" y="312" font-size="28" fill="#2a2d45">The workflow opens</text>
+<text x="1666" y="346" font-size="28" fill="#2a2d45">a case in Elastic and</text>
+<text x="1666" y="380" font-size="28" fill="#2a2d45">sends the summary</text>
+<text x="1666" y="414" font-size="28" fill="#2a2d45">by email.</text>
+</svg>

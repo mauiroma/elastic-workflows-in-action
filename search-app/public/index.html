@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northline, catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead__row">
+      <a class="wordmark" href="/">Northline</a>
+      <p class="catalog-count" id="catalog-count"></p>
+    </div>
+    <div class="wrap">
+      <form class="finder" id="search-form" role="search" autocomplete="off">
+        <label class="sr-only" for="q">Search the catalog</label>
+        <input id="q" name="q" type="search" placeholder="Search the catalog" maxlength="100" autofocus>
+        <button type="submit">Search</button>
+      </form>
+      <div class="tries">
+        <span>Try searching for</span>
+        <button type="button" class="try" data-term="sneakers">sneakers</button>
+        <button type="button" class="try" data-term="sweatshirt">sweatshirt</button>
+        <button type="button" class="try" data-term="sweatpants">sweatpants</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <main class="results" id="results">
+      <div class="results__head">
+        <h1 id="results-title">Catalog</h1>
+        <p class="results__meta" id="results-meta"></p>
+      </div>
+
+      <div class="synonym-note" id="synonym-note" hidden></div>
+      <div class="facets" id="facets" role="group" aria-label="Filter by category"></div>
+
+      <section class="empty" id="empty" hidden>
+        <h2 id="empty-title"></h2>
+        <p>Check the spelling or try another term.</p>
+        <p class="empty__log" id="empty-log" hidden>Search logged in <code>wf-search-logs</code>.</p>
+      </section>
+
+      <ul class="grid" id="grid"></ul>
+    </main>
+
+    <aside class="stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Behind the scenes</h2>
+      <p class="stage__intro">What the search team sees and customers do not. Updates every 3 seconds.</p>
+
+      <section aria-labelledby="zero-title">
+        <h3 id="zero-title">Searches without results</h3>
+        <p class="stage__hint">Last 24 hours</p>
+        <ul class="stage__list" id="zero-list"></ul>
+      </section>
+
+      <section aria-labelledby="rules-title">
+        <h3 id="rules-title">Active synonyms</h3>
+        <p class="stage__hint"><code id="synonyms-set"></code></p>
+        <ul class="stage__list" id="rules-list"></ul>
+      </section>
+
+      <div class="stage__actions">
+        <a class="stage__link" id="workflows-link" href="#" target="_blank" rel="noopener" hidden>Open workflows in Kibana</a>
+      </div>
+      <p class="stage__error" id="stage-error" role="alert" hidden></p>
+    </aside>
+  </div>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+  <script src="/app.js" defer></script>
+</body>
+</html>

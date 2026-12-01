@@ -1,0 +1,7 @@
+# cp terraform.tfvars.example terraform.tfvars
+deployment_name        = "workflow-demo"
+region                 = "gcp-europe-west1"
+deployment_template_id = "gcp-storage-optimized"
+# stack_version        = "9.3.0"   # empty = latest
+es_hot_size            = "4g"
+ml_enabled             = true

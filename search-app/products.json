@@ -1,0 +1,650 @@
+[
+ {
+  "sku": "NL-0001",
+  "name": "Aero running trainers",
+  "category": "trainers",
+  "price": 89,
+  "brand": "Aero",
+  "color": "white"
+ },
+ {
+  "sku": "NL-0002",
+  "name": "Classic leather trainers",
+  "category": "trainers",
+  "price": 120,
+  "brand": "Northline",
+  "color": "white"
+ },
+ {
+  "sku": "NL-0003",
+  "name": "Trail trainers waterproof",
+  "category": "trainers",
+  "price": 135,
+  "brand": "Kestrel",
+  "color": "olive"
+ },
+ {
+  "sku": "NL-0004",
+  "name": "Court low-top trainers",
+  "category": "trainers",
+  "price": 95,
+  "brand": "Marlow",
+  "color": "white"
+ },
+ {
+  "sku": "NL-0005",
+  "name": "Retro suede trainers",
+  "category": "trainers",
+  "price": 110,
+  "brand": "Urbano",
+  "color": "sand"
+ },
+ {
+  "sku": "NL-0006",
+  "name": "Lightweight mesh trainers",
+  "category": "trainers",
+  "price": 79,
+  "brand": "Aero",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0007",
+  "name": "High-top canvas trainers",
+  "category": "trainers",
+  "price": 69,
+  "brand": "Urbano",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0008",
+  "name": "Slip-on knit trainers",
+  "category": "trainers",
+  "price": 75,
+  "brand": "Marlow",
+  "color": "navy"
+ },
+ {
+  "sku": "NL-0009",
+  "name": "Everyday white trainers",
+  "category": "trainers",
+  "price": 85,
+  "brand": "Northline",
+  "color": "white"
+ },
+ {
+  "sku": "NL-0010",
+  "name": "Essential cotton hoodie",
+  "category": "hoodies",
+  "price": 59,
+  "brand": "Northline",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0011",
+  "name": "Zip-up fleece hoodie",
+  "category": "hoodies",
+  "price": 79,
+  "brand": "Kestrel",
+  "color": "navy"
+ },
+ {
+  "sku": "NL-0012",
+  "name": "Oversized heavyweight hoodie",
+  "category": "hoodies",
+  "price": 85,
+  "brand": "Urbano",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0013",
+  "name": "Cropped pullover hoodie",
+  "category": "hoodies",
+  "price": 55,
+  "brand": "Marlow",
+  "color": "burgundy"
+ },
+ {
+  "sku": "NL-0014",
+  "name": "Organic cotton hoodie",
+  "category": "hoodies",
+  "price": 69,
+  "brand": "Northline",
+  "color": "green"
+ },
+ {
+  "sku": "NL-0015",
+  "name": "Quarter-zip tech hoodie",
+  "category": "hoodies",
+  "price": 89,
+  "brand": "Aero",
+  "color": "navy"
+ },
+ {
+  "sku": "NL-0016",
+  "name": "Washed vintage hoodie",
+  "category": "hoodies",
+  "price": 65,
+  "brand": "Urbano",
+  "color": "brown"
+ },
+ {
+  "sku": "NL-0017",
+  "name": "Lightweight summer hoodie",
+  "category": "hoodies",
+  "price": 49,
+  "brand": "Marlow",
+  "color": "sand"
+ },
+ {
+  "sku": "NL-0018",
+  "name": "Slim fit joggers",
+  "category": "joggers",
+  "price": 49,
+  "brand": "Northline",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0019",
+  "name": "Tapered cotton joggers",
+  "category": "joggers",
+  "price": 55,
+  "brand": "Marlow",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0020",
+  "name": "Fleece-lined winter joggers",
+  "category": "joggers",
+  "price": 65,
+  "brand": "Kestrel",
+  "color": "navy"
+ },
+ {
+  "sku": "NL-0021",
+  "name": "Lightweight technical joggers",
+  "category": "joggers",
+  "price": 69,
+  "brand": "Aero",
+  "color": "olive"
+ },
+ {
+  "sku": "NL-0022",
+  "name": "Cargo joggers with pockets",
+  "category": "joggers",
+  "price": 75,
+  "brand": "Urbano",
+  "color": "khaki"
+ },
+ {
+  "sku": "NL-0023",
+  "name": "Relaxed fit joggers",
+  "category": "joggers",
+  "price": 45,
+  "brand": "Marlow",
+  "color": "beige"
+ },
+ {
+  "sku": "NL-0024",
+  "name": "Cuffed performance joggers",
+  "category": "joggers",
+  "price": 59,
+  "brand": "Aero",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0025",
+  "name": "Ribbed lounge joggers",
+  "category": "joggers",
+  "price": 42,
+  "brand": "Northline",
+  "color": "burgundy"
+ },
+ {
+  "sku": "NL-0026",
+  "name": "Basic t-shirt white",
+  "category": "t-shirts",
+  "price": 19,
+  "brand": "Northline",
+  "color": "white"
+ },
+ {
+  "sku": "NL-0027",
+  "name": "Basic t-shirt black",
+  "category": "t-shirts",
+  "price": 19,
+  "brand": "Northline",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0028",
+  "name": "Organic cotton crew t-shirt",
+  "category": "t-shirts",
+  "price": 25,
+  "brand": "Marlow",
+  "color": "sand"
+ },
+ {
+  "sku": "NL-0029",
+  "name": "Graphic print t-shirt",
+  "category": "t-shirts",
+  "price": 29,
+  "brand": "Urbano",
+  "color": "yellow"
+ },
+ {
+  "sku": "NL-0030",
+  "name": "Pocket t-shirt navy",
+  "category": "t-shirts",
+  "price": 24,
+  "brand": "Kestrel",
+  "color": "navy"
+ },
+ {
+  "sku": "NL-0031",
+  "name": "Oversized boxy t-shirt",
+  "category": "t-shirts",
+  "price": 32,
+  "brand": "Urbano",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0032",
+  "name": "Long sleeve t-shirt",
+  "category": "t-shirts",
+  "price": 28,
+  "brand": "Marlow",
+  "color": "green"
+ },
+ {
+  "sku": "NL-0033",
+  "name": "V-neck t-shirt grey",
+  "category": "t-shirts",
+  "price": 21,
+  "brand": "Northline",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0034",
+  "name": "Striped Breton t-shirt",
+  "category": "t-shirts",
+  "price": 34,
+  "brand": "Kestrel",
+  "color": "blue"
+ },
+ {
+  "sku": "NL-0035",
+  "name": "Waterproof shell jacket",
+  "category": "jackets",
+  "price": 149,
+  "brand": "Kestrel",
+  "color": "olive"
+ },
+ {
+  "sku": "NL-0036",
+  "name": "Lightweight windbreaker jacket",
+  "category": "jackets",
+  "price": 89,
+  "brand": "Aero",
+  "color": "blue"
+ },
+ {
+  "sku": "NL-0037",
+  "name": "Quilted puffer jacket",
+  "category": "jackets",
+  "price": 159,
+  "brand": "Northline",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0038",
+  "name": "Denim trucker jacket",
+  "category": "jackets",
+  "price": 99,
+  "brand": "Urbano",
+  "color": "denim"
+ },
+ {
+  "sku": "NL-0039",
+  "name": "Bomber jacket olive",
+  "category": "jackets",
+  "price": 119,
+  "brand": "Urbano",
+  "color": "olive"
+ },
+ {
+  "sku": "NL-0040",
+  "name": "Harrington jacket",
+  "category": "jackets",
+  "price": 109,
+  "brand": "Marlow",
+  "color": "khaki"
+ },
+ {
+  "sku": "NL-0041",
+  "name": "Insulated parka jacket",
+  "category": "jackets",
+  "price": 189,
+  "brand": "Kestrel",
+  "color": "green"
+ },
+ {
+  "sku": "NL-0042",
+  "name": "Fleece zip jacket",
+  "category": "jackets",
+  "price": 79,
+  "brand": "Northline",
+  "color": "brown"
+ },
+ {
+  "sku": "NL-0043",
+  "name": "Slim fit jeans dark wash",
+  "category": "jeans",
+  "price": 79,
+  "brand": "Urbano",
+  "color": "denim"
+ },
+ {
+  "sku": "NL-0044",
+  "name": "Straight leg jeans",
+  "category": "jeans",
+  "price": 85,
+  "brand": "Marlow",
+  "color": "blue"
+ },
+ {
+  "sku": "NL-0045",
+  "name": "Relaxed tapered jeans",
+  "category": "jeans",
+  "price": 89,
+  "brand": "Northline",
+  "color": "denim"
+ },
+ {
+  "sku": "NL-0046",
+  "name": "Skinny jeans black",
+  "category": "jeans",
+  "price": 69,
+  "brand": "Urbano",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0047",
+  "name": "Wide leg jeans",
+  "category": "jeans",
+  "price": 95,
+  "brand": "Marlow",
+  "color": "blue"
+ },
+ {
+  "sku": "NL-0048",
+  "name": "Selvedge raw denim jeans",
+  "category": "jeans",
+  "price": 135,
+  "brand": "Kestrel",
+  "color": "navy"
+ },
+ {
+  "sku": "NL-0049",
+  "name": "Cropped mom jeans",
+  "category": "jeans",
+  "price": 82,
+  "brand": "Urbano",
+  "color": "denim"
+ },
+ {
+  "sku": "NL-0050",
+  "name": "Stretch comfort jeans",
+  "category": "jeans",
+  "price": 75,
+  "brand": "Northline",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0051",
+  "name": "Chino shorts khaki",
+  "category": "shorts",
+  "price": 45,
+  "brand": "Northline",
+  "color": "khaki"
+ },
+ {
+  "sku": "NL-0052",
+  "name": "Running shorts with liner",
+  "category": "shorts",
+  "price": 39,
+  "brand": "Aero",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0053",
+  "name": "Cargo shorts",
+  "category": "shorts",
+  "price": 49,
+  "brand": "Urbano",
+  "color": "olive"
+ },
+ {
+  "sku": "NL-0054",
+  "name": "Denim cutoff shorts",
+  "category": "shorts",
+  "price": 42,
+  "brand": "Marlow",
+  "color": "blue"
+ },
+ {
+  "sku": "NL-0055",
+  "name": "Swim shorts floral",
+  "category": "shorts",
+  "price": 35,
+  "brand": "Kestrel",
+  "color": "green"
+ },
+ {
+  "sku": "NL-0056",
+  "name": "Linen blend shorts",
+  "category": "shorts",
+  "price": 52,
+  "brand": "Northline",
+  "color": "beige"
+ },
+ {
+  "sku": "NL-0057",
+  "name": "Fleece lounge shorts",
+  "category": "shorts",
+  "price": 38,
+  "brand": "Marlow",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0058",
+  "name": "Cotton crew socks 3-pack",
+  "category": "socks",
+  "price": 15,
+  "brand": "Northline",
+  "color": "white"
+ },
+ {
+  "sku": "NL-0059",
+  "name": "Merino hiking socks",
+  "category": "socks",
+  "price": 22,
+  "brand": "Kestrel",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0060",
+  "name": "Ankle sport socks 5-pack",
+  "category": "socks",
+  "price": 18,
+  "brand": "Aero",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0061",
+  "name": "Compression running socks",
+  "category": "socks",
+  "price": 24,
+  "brand": "Aero",
+  "color": "blue"
+ },
+ {
+  "sku": "NL-0062",
+  "name": "Wool blend winter socks",
+  "category": "socks",
+  "price": 19,
+  "brand": "Kestrel",
+  "color": "burgundy"
+ },
+ {
+  "sku": "NL-0063",
+  "name": "No-show liner socks",
+  "category": "socks",
+  "price": 12,
+  "brand": "Marlow",
+  "color": "beige"
+ },
+ {
+  "sku": "NL-0064",
+  "name": "Classic baseball cap",
+  "category": "caps",
+  "price": 25,
+  "brand": "Northline",
+  "color": "navy"
+ },
+ {
+  "sku": "NL-0065",
+  "name": "Wool beanie hat",
+  "category": "caps",
+  "price": 22,
+  "brand": "Kestrel",
+  "color": "grey"
+ },
+ {
+  "sku": "NL-0066",
+  "name": "Bucket hat canvas",
+  "category": "caps",
+  "price": 28,
+  "brand": "Urbano",
+  "color": "khaki"
+ },
+ {
+  "sku": "NL-0067",
+  "name": "Trucker mesh cap",
+  "category": "caps",
+  "price": 24,
+  "brand": "Marlow",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0068",
+  "name": "Five-panel cap waxed",
+  "category": "caps",
+  "price": 32,
+  "brand": "Kestrel",
+  "color": "olive"
+ },
+ {
+  "sku": "NL-0069",
+  "name": "Ribbed knit beanie",
+  "category": "caps",
+  "price": 20,
+  "brand": "Northline",
+  "color": "yellow"
+ },
+ {
+  "sku": "NL-0070",
+  "name": "Canvas tote bag",
+  "category": "bags",
+  "price": 35,
+  "brand": "Northline",
+  "color": "beige"
+ },
+ {
+  "sku": "NL-0071",
+  "name": "Waterproof roll-top backpack",
+  "category": "bags",
+  "price": 85,
+  "brand": "Kestrel",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0072",
+  "name": "Leather crossbody bag",
+  "category": "bags",
+  "price": 95,
+  "brand": "Marlow",
+  "color": "brown"
+ },
+ {
+  "sku": "NL-0073",
+  "name": "Gym duffel bag",
+  "category": "bags",
+  "price": 59,
+  "brand": "Aero",
+  "color": "navy"
+ },
+ {
+  "sku": "NL-0074",
+  "name": "Everyday daypack",
+  "category": "bags",
+  "price": 65,
+  "brand": "Urbano",
+  "color": "green"
+ },
+ {
+  "sku": "NL-0075",
+  "name": "Mini belt bag",
+  "category": "bags",
+  "price": 29,
+  "brand": "Urbano",
+  "color": "black"
+ },
+ {
+  "sku": "NL-0076",
+  "name": "Oxford button-down shirt",
+  "category": "shirts",
+  "price": 59,
+  "brand": "Marlow",
+  "color": "blue"
+ },
+ {
+  "sku": "NL-0077",
+  "name": "Linen blend shirt",
+  "category": "shirts",
+  "price": 65,
+  "brand": "Northline",
+  "color": "white"
+ },
+ {
+  "sku": "NL-0078",
+  "name": "Flannel check shirt",
+  "category": "shirts",
+  "price": 55,
+  "brand": "Kestrel",
+  "color": "red"
+ },
+ {
+  "sku": "NL-0079",
+  "name": "Denim western shirt",
+  "category": "shirts",
+  "price": 69,
+  "brand": "Urbano",
+  "color": "denim"
+ },
+ {
+  "sku": "NL-0080",
+  "name": "Short sleeve camp shirt",
+  "category": "shirts",
+  "price": 49,
+  "brand": "Marlow",
+  "color": "green"
+ },
+ {
+  "sku": "NL-0081",
+  "name": "Poplin dress shirt",
+  "category": "shirts",
+  "price": 62,
+  "brand": "Northline",
+  "color": "white"
+ }
+]

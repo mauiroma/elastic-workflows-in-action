@@ -1,0 +1,29 @@
+name: wf-sec-aitool-open-case
+description: Open a high-severity security case for a confirmed attack and return its id and link
+tags: [security, wf-sec]
+enabled: true
+triggers:
+  - type: manual
+inputs:
+  - name: title
+    type: string
+    required: true
+  - name: description
+    type: string
+    required: true
+steps:
+  - name: create_case
+    type: cases.createCase
+    with:
+      owner: securitySolution
+      title: "{{ inputs.title }}"
+      description: "{{ inputs.description }}"
+      severity: high
+      tags: [security, attack-discovery, wf-sec]
+
+  # Last step: this is the output the agent receives from the tool
+  - name: case_link
+    type: data.set
+    with:
+      case_id: "{{ steps.create_case.output.case.id }}"
+      case_url: "__KIBANA_BASE__/app/security/cases/{{ steps.create_case.output.case.id }}"

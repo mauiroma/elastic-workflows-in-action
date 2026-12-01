@@ -1,0 +1,15 @@
+# Search demo app. Start it with:  ./demo.sh search app up
+# (equivalent to: docker compose -f search-app/docker-compose.yml --env-file config.env up -d --build)
+# Variables come from config.env; only the ones listed below reach the container.
+services:
+  search-app:
+    build: .
+    image: wf-search-app:latest
+    container_name: wf-search-app
+    ports:
+      - "${APP_PORT:-18080}:8080"
+    environment:
+      ES_URL: ${ES_URL:?Set ES_URL in config.env}
+      ES_API_KEY: ${ES_API_KEY:-}
+      WORKFLOWS_URL: ${WORKFLOWS_URL:-}
+    restart: unless-stopped

@@ -1,0 +1,99 @@
+name: wf-o11y-ms-degradation-triage
+description: Diagnose a degraded microservice with the SRE agent, open (or update) one case per service and notify ops
+tags: [o11y, wf-o11y, wf-o11y-ms]
+enabled: true
+triggers:
+  - type: alert
+steps:
+  - name: get_service
+    type: data.set
+    with:
+      service: "{{ event.alerts[0].service.name[0] | default: 'unknown-service' }}"
+
+  - name: diagnose
+    type: ai.agent
+    agent-id: wf-o11y-ms-sre
+    with:
+      message: |
+        Alert: {{ event.rule.name }}
+        Alert context: {{ event.alerts[0] | json }}
+        A microservice of the web store is degraded. Identify which service it is,
+        when the degradation started, how it affects its callers (start from the frontend),
+        and what the most likely cause is according to the telemetry.
+      schema:
+        type: object
+        properties:
+          root_cause: { type: string }
+          confidence: { type: number }
+          action: { type: string, enum: [restart_service, scale_out, clear_disk, none] }
+          target_host: { type: string }
+        required: [root_cause, confidence, action]
+
+  - name: find_case
+    type: cases.findCases
+    on-failure:
+      continue: true
+    with:
+      owner: observability
+      tags: "ms-{{ steps.get_service.output.service }}"
+      status: open
+      sortField: createdAt
+      sortOrder: desc
+      perPage: 1
+
+  - name: case_router
+    type: if
+    condition: "steps.find_case.output.total > 0"
+    steps:
+      - name: update_case
+        type: cases.addComment
+        with:
+          case_id: "{{ steps.find_case.output.cases[0].id }}"
+          comment: |
+            New run of the alert: {{ event.rule.name }}
+            - **Root cause:** {{ steps.diagnose.output.structured_output.root_cause }}
+            - **Confidence:** {{ steps.diagnose.output.structured_output.confidence }}
+            - **Suggested action:** {{ steps.diagnose.output.structured_output.action }}
+            - **Target host:** {{ steps.diagnose.output.structured_output.target_host | default: 'n/a' }}
+    else:
+      - name: open_case
+        type: cases.createCase
+        with:
+          owner: observability
+          title: "[{{ steps.get_service.output.service }}] {{ event.rule.name }}: microservice degradation"
+          description: |
+            **Service:** {{ steps.get_service.output.service }}
+            **Root cause:** {{ steps.diagnose.output.structured_output.root_cause }}
+            **Confidence:** {{ steps.diagnose.output.structured_output.confidence }}
+            **Suggested action:** {{ steps.diagnose.output.structured_output.action }}
+            **Target host:** {{ steps.diagnose.output.structured_output.target_host | default: 'n/a' }}
+          severity: high
+          tags: [o11y, wf-o11y, wf-o11y-ms, "ms-{{ steps.get_service.output.service }}"]
+
+  - name: case_ref
+    type: data.set
+    with:
+      case_id: "{{ steps.find_case.output.cases[0].id | default: steps.open_case.output.case.id }}"
+
+  - name: notify_ops
+    type: email
+    connector-id: __SMTP_CONNECTOR__
+    with:
+      to: ["__NOTIFY_EMAIL_TO__"]
+      subject: "Observability: {{ event.rule.name }} - service {{ steps.get_service.output.service }}"
+      message: |
+        Observability Demo Rule fired [{{ event.rule.name }}] for Service [{{ steps.get_service.output.service }}]
+        
+        Root cause: {{ steps.diagnose.output.structured_output.root_cause }}
+
+        Confidence: {{ steps.diagnose.output.structured_output.confidence }}
+
+        Suggested action: {{ steps.diagnose.output.structured_output.action }}
+
+        Target host: {{ steps.diagnose.output.structured_output.target_host | default: 'n/a' }}
+
+        Links
+
+        • Alert: __KIBANA_BASE__/app/observability/alerts?_a=(kuery:%27kibana.alert.uuid:%20%22{{ event.alerts[0]._id }}%22%27,rangeFrom:now-7d,rangeTo:now,status:all)
+
+        • Case: __KIBANA_BASE__/app/observability/cases/{{ steps.case_ref.output.case_id }}

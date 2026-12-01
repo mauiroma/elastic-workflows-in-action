@@ -1,0 +1,29 @@
+name: wf-sec-aitool-isolate-host
+description: "Request host isolation. Returns at once: the human approval runs in the background (wf-sec-aitool-isolate-approval), so the agent does not wait for it"
+tags: [security, wf-sec]
+enabled: true
+triggers:
+  - type: manual
+inputs:
+  - name: host
+    type: string
+    required: true
+  - name: reason
+    type: string
+    required: true
+steps:
+  # 1. Start the approval flow without waiting for it (it emails the request and the outcome)
+  - name: start_approval
+    type: workflow.executeAsync
+    with:
+      workflow-id: wf-sec-aitool-isolate-approval
+      inputs:
+        host: "{{ inputs.host }}"
+        reason: "{{ inputs.reason }}"
+
+  # 2. Last step: what the agent receives right away
+  - name: result
+    type: data.set
+    with:
+      host: "{{ inputs.host }}"
+      status: pending_approval

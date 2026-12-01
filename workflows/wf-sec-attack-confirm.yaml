@@ -1,0 +1,68 @@
+name: wf-sec-attack-confirm
+description: Hand an Attack Discovery to the hunting agent and email its structured report (case, isolation status, pending human actions)
+tags: [security, attack-discovery, agent, wf-sec]
+enabled: true
+triggers:
+  - type: manual
+steps:
+  - name: investigate
+    type: ai.agent
+    agent-id: wf-sec-hunter
+    with:
+      message: |
+        Attack Discovery found a possible coordinated attack:
+        {{ event | json }}
+        Investigate it with your tools and act as instructed.
+        Fill case_id and case_url with the values returned by the case tool (empty if you opened no case),
+        and isolation_status with pending_approval if you requested the isolation (a human decides
+        later by email), or not_requested if you did not.
+      schema:
+        type: object
+        properties:
+          confirmed: { type: boolean }
+          summary: { type: string }
+          host: { type: string }
+          case_id: { type: string }
+          case_url: { type: string }
+          isolation_status: { type: string, enum: [pending_approval, not_requested] }
+        required: [confirmed, summary, isolation_status]
+    on-failure:
+      retry:
+        max-attempts: 2
+        delay: 30s
+
+  - name: share_summary
+    type: email
+    connector-id: __SMTP_CONNECTOR__
+    with:
+      to: ["__NOTIFY_EMAIL_TO__"]
+      subject: "Security: attack confirmation completed"
+      message: |
+        Security demo: attack confirmation report
+
+        Attack confirmed: {{ steps.investigate.output.structured_output.confirmed }}
+
+        {{ steps.investigate.output.structured_output.summary }}
+
+        Host: {{ steps.investigate.output.structured_output.host | default: 'n/a' }}
+
+        Isolation: {{ steps.investigate.output.structured_output.isolation_status }}
+
+        {%- if steps.investigate.output.structured_output.isolation_status == 'pending_approval' %}
+
+        Human actions required: approve or decline the isolation of host {{ steps.investigate.output.structured_output.host | default: 'n/a' }}. Use the link in the approval email, or open Workflows > wf-sec-aitool-isolate-approval > Executions (waiting for approval). The outcome will be notified by email.
+        {%- else %}
+
+        Human actions required: none
+        {%- endif %}
+
+        Links
+
+        • Attack Discovery: __KIBANA_BASE__/app/security/attacks
+
+        • Workflows (approval: wf-sec-aitool-isolate-approval): __KIBANA_BASE__/app/workflows
+        
+        • Security alerts: __KIBANA_BASE__/app/security/alerts
+        {%- if steps.investigate.output.structured_output.case_url != blank %}
+        • Case: {{ steps.investigate.output.structured_output.case_url }}
+        {%- endif %}

@@ -1,0 +1,34 @@
+# Files that must NOT be committed, listed explicitly.
+
+# --- Credentials and local configuration ---
+# Real settings: ES/Kibana URLs, API keys, EC_API_KEY
+/config.env
+/config.env.*
+!/config.env.example
+
+
+# --- Local state written by the scripts ---
+# IDs of the workflows deployed on the cluster
+/.state/
+
+# --- Terraform ---
+# State and its backup (contain the elastic password)
+/terraform/terraform.tfstate
+/terraform/terraform.tfstate.backup
+# Local variables (copy of terraform.tfvars.example)
+/terraform/terraform.tfvars
+# Downloaded providers and lock file
+/terraform/.terraform/
+/terraform/.terraform.lock.hcl
+
+# --- OpenTelemetry Demo ---
+# Local clone created by ./demo.sh o11y app start (default OTEL_DEMO_DIR)
+/opentelemetry-demo/
+# Generated file that contains the API key
+/opentelemetry-demo/otelcol-config-extras.yml
+
+# --- Operating system and editors ---
+.DS_Store
+/.idea/
+/.vscode/
+/.claude/
