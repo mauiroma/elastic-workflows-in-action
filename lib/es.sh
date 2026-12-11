@@ -4,9 +4,6 @@
 : "${KIBANA_URL:?Set KIBANA_URL in config.env}"
 ES_URL="${ES_URL%/}"; KIBANA_URL="${KIBANA_URL%/}"
 KB_PREFIX=""; [ -n "${KIBANA_SPACE:-}" ] && KB_PREFIX="/s/${KIBANA_SPACE}"
-LLM_CONNECTOR_ID="${LLM_CONNECTOR_ID:-.anthropic-claude-5.5-sonnet-chat_completion}"   # platform EIS connector (Claude 5.5 Sonnet)
-LLM_CONNECTOR_MATCH="${LLM_CONNECTOR_MATCH:-claude.?5[.-]?5.*sonnet|sonnet.*5[.-]?5}"   # used only if the ID does not exist
-LLM_PLACEHOLDER=".anthropic-claude-5.5-sonnet-chat_completion"          # value written in the YAML files
 
 [ -n "${ES_API_KEY:-}" ] || die "Set ES_API_KEY in config.env"
 AUTH=(-H "Authorization: ApiKey ${ES_API_KEY}")
@@ -60,22 +57,8 @@ upsert_connector() { # id type config_json secrets_json
 }
 connector_exists() { kb GET "/api/actions/connector/$1"; ok; }
 
-# ---------- LLM connector (Elastic Inference Service) ----------
-# The preconfigured platform connector is used (EIS, Anthropic Claude 5.5 Sonnet).
-# Nothing is created: the script checks that LLM_CONNECTOR_ID exists; if it is missing, it looks the connector up by id/name (LLM_CONNECTOR_MATCH).
-resolve_llm() {
-  kb GET "/api/actions/connector/$LLM_CONNECTOR_ID"
-  if ok; then log "EIS LLM connector: $LLM_CONNECTOR_ID"; return 0; fi
-  warn "LLM connector '$LLM_CONNECTOR_ID' not found in the space: looking it up by name."
-  local found=""
-  kb GET "/api/actions/connectors"
-  if ok; then
-    found=$(printf '%s' "$BODY" | jq -r --arg re "$LLM_CONNECTOR_MATCH" \
-      '[.[] | select(((.id + " " + .name) | test($re; "i")))][0].id // empty')
-  fi
-  if [ -n "$found" ]; then LLM_CONNECTOR_ID=$found; log "EIS LLM connector: $LLM_CONNECTOR_ID"
-  else warn "No LLM connector found: AI steps will fail. Set LLM_CONNECTOR_ID in config.env (ID in Stack Management > Connectors)."; fi
-}
+# ---------- LLM ----------
+# No LLM connector is configured: the ai.prompt steps carry no connector-id, so Elastic uses the platform default AI connector.
 
 # ---------- Per-demo setup (connectors and pipelines with the demo prefix) ----------
 notify_connector() { # checks the recipient and the prebuilt SMTP connector
@@ -97,15 +80,14 @@ timestamp_pipeline() { # name
   es PUT "/_ingest/pipeline/$1" "{\"_meta\":{\"labels\":[\"$LABEL_SEARCH\"]},\"processors\":[{\"set\":{\"field\":\"@timestamp\",\"value\":\"{{_ingest.timestamp}}\"}}]}"
   must "pipeline $1"
 }
-setup_search() { timestamp_pipeline wf-search-set-timestamp; notify_connector; resolve_llm; }
-setup_o11y()   { notify_connector; resolve_llm; }
-setup_sec()    { notify_connector; resolve_llm; }
+setup_search() { timestamp_pipeline wf-search-set-timestamp; notify_connector; }
+setup_o11y()   { notify_connector; }
+setup_sec()    { notify_connector; }
 
 # ---------- Workflow ----------
-render_yaml() { # replaces the placeholders in a workflow YAML: LLM connector, __SMTP_CONNECTOR__, __NOTIFY_EMAIL_TO__, __KIBANA_BASE__ (Kibana URL + /s/<space> when the space is not the default). Prints the temp file path
+render_yaml() { # replaces the placeholders in a workflow YAML: __SMTP_CONNECTOR__, __NOTIFY_EMAIL_TO__, __KIBANA_BASE__ (Kibana URL + /s/<space> when the space is not the default). Prints the temp file path
   local out; out=$(mktemp)
-  sed -e "s/connector-id: ${LLM_PLACEHOLDER//./\\.}/connector-id: ${LLM_CONNECTOR_ID:-$LLM_PLACEHOLDER}/" \
-      -e "s/__SMTP_CONNECTOR__/$SMTP_CONNECTOR_ID/g" \
+  sed -e "s/__SMTP_CONNECTOR__/$SMTP_CONNECTOR_ID/g" \
       -e "s|__KIBANA_BASE__|${KIBANA_URL%/}${KB_PREFIX}|g" \
       -e "s/__NOTIFY_EMAIL_TO__/${NOTIFY_EMAIL_TO//\//\\/}/g" "$1" > "$out"
   echo "$out"
@@ -147,8 +129,8 @@ preflight() {
   local v; v=$(printf '%s' "$BODY" | jq -r '.version.number')
   log "Elasticsearch $v"
   local maj min; maj=${v%%.*}; min=${v#*.}; min=${min%%.*}
-  if [ "$maj" -lt 9 ] || { [ "$maj" -eq 9 ] && [ "$min" -lt 5 ]; }; then
-    warn "The runbook requires Elastic 9.5+ (9.6 recommended): waitForApproval is not available in earlier versions."
+  if [ "$maj" -lt 9 ] || { [ "$maj" -eq 9 ] && [ "$min" -lt 6 ]; }; then
+    warn "The demos require Elastic 9.6: waitForApproval is not available in earlier versions."
   fi
   kb GET "/api/status"; must "Kibana unreachable ($KIBANA_URL)"
   log "Kibana reachable${KIBANA_SPACE:+ (space: $KIBANA_SPACE)}"

@@ -8,7 +8,7 @@
 #                          and regenerates the search logs with current timestamps
 #   status                 shows the searched terms and the synonym rules present
 #   cleanup                removes everything: wf-search objects and the app container/image
-#   app [up|down|clean|logs|status]  container app with the search bar (search-app/): 81-item catalog, see search-app/README.md
+#   app [up|down|clean|logs|status]  container app with the search bar (search-app/): 81-item catalog, see docs/search-app.md.md
 #
 
 

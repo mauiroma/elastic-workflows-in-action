@@ -1,4 +1,4 @@
-name: wf-sec-attack-confirm
+name: Attack Analyzer
 description: Hand an Attack Discovery to the hunting agent and email its structured report (case, isolation status, pending human actions)
 tags: [security, attack-discovery, agent, wf-sec]
 enabled: true

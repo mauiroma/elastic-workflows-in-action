@@ -44,14 +44,9 @@ Only submitted searches (Enter or the Search button) without a category filter a
 | `APP_PORT` | `18080` | port on your computer |
 | `WORKFLOWS_URL` | empty | link of the "Open workflows in Kibana" button; `./demo.sh` generates it from `KIBANA_URL` and the space |
 
-They are already present in `config.env.example`; `./demo.sh search app up` passes them to the container. The object names (`wf-search-products`, `wf-search-logs`, `wf-search-product-synonyms`, `wf-search-set-timestamp`) are the ones created by `search.sh`, and the app uses them as they are.
+They are already present in `config.env.example`; `./demo.sh search app up` passes them to the container. The object names (`wf-search-products`, `wf-search-logs`, `wf-search-product-synonyms`, `wf-search-set-timestamp`) are the ones created by `lib/search.sh`, and the app uses them as they are.
 
 ## User / API key privileges
 
 The same as `./demo.sh search setup`: read on `wf-search-products`, write and delete on `wf-search-logs`,
 the `manage_search_synonyms` cluster privilege (needed to read and, on reset, modify the synonyms).
-
-## Test status
-
-The backend and the frontend were tried against a simulated Elasticsearch (full scenario: search without results,
-rule applied, search repeated, reset). The container build and a real Elastic cluster were not tested.
